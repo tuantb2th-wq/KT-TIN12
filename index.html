@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Exam Portal - Kiểm tra Tin học 12</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --card-bg: rgba(15, 23, 42, 0.78);
+            --card-border: rgba(56, 189, 248, 0.25);
+            --primary: #06b6d4;
+            --primary-glow: rgba(6, 182, 212, 0.4);
+            --secondary: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            user-select: none;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 0.92em;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        /* Header AI */
+        .ai-header {
+            text-align: center;
+            padding: 28px 16px 20px;
+        }
+
+        .ai-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 99px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #38bdf8;
+            text-transform: uppercase;
+        }
+
+        .ai-dot {
+            width: 10px;
+            height: 10px;
+            background: #22d3ee;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22d3ee;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 16px 80px;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Form đăng nhập */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25);
+        }
+
+        .rules-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 0.9rem;
+            color: #fde68a;
+        }
+
+        .rules-box ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Sticky Top Bar khi thi */
+        .exam-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .student-badge {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        .student-badge strong {
+            color: #38bdf8;
+        }
+
+        .status-badges {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #22d3ee;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 6px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(34, 211, 238, 0.4);
+        }
+
+        .timer-box.danger {
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        .violation-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin: 26px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Câu hỏi Phần 1 */
+        .q-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            color: #f1f5f9;
+        }
+
+        .q-num {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+            margin-bottom: 0;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: #06b6d4;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .option-label:has(input:checked) {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: #22d3ee;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Câu hỏi Phần 2 (Đúng/Sai) */
+        .tf-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: rgba(30, 41, 59, 0.55);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .tf-text {
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .tf-controls {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .tf-btn {
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .tf-btn input {
+            display: none;
+        }
+
+        .tf-btn span {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .tf-btn input[value="true"]:checked + span {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: var(--success);
+            color: #6ee7b7;
+        }
+
+        .tf-btn input[value="false"]:checked + span {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: var(--danger);
+            color: #fca5a5;
+        }
+
+        /* Modal cảnh báo & Kết quả */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 16px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(6,182,212,0.2) 0%, transparent 70%);
+            border: 3px solid #22d3ee;
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+        }
+
+        .score-num {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1.1;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .result-stats {
+            text-align: left;
+            background: rgba(30, 41, 59, 0.6);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin: 16px 0;
+            font-size: 0.92rem;
+        }
+
+        .result-stats p {
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 600px) {
+            .tf-item { flex-direction: column; align-items: flex-start; }
+            .tf-controls { width: 100%; justify-content: flex-end; }
+            h1 { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ai-header">
+    <div class="ai-logo"><span class="ai-dot"></span> AI Assessment System</div>
+    <h1>KIỂM TRA THƯỜNG XUYÊN TIN HỌC 12</h1>
+    <p class="subtitle">Chủ đề: Tạo danh sách, bảng, liên kết, đa phương tiện & biểu mẫu HTML</p>
+</div>
+
+<div class="container">
+    <!-- MÀN HÌNH 1: THÔNG TIN HỌC SINH -->
+    <div id="start-screen" class="glass-card">
+        <div id="already-taken-msg" class="rules-box hidden" style="border-color: var(--danger); background: rgba(239,68,68,0.15); color: #fca5a5;">
+            <strong>⚠️ Thiết bị này đã hoàn thành bài kiểm tra!</strong>
+            <p style="margin-top: 6px;">Mỗi học sinh chỉ được phép làm bài <strong>01 lần duy nhất</strong>. Điểm số và file PDF minh chứng của bạn đã được hệ thống ghi nhận.</p>
+        </div>
+
+        <div id="login-form-area">
+            <div class="rules-box">
+                <strong>🛡️ Quy chế phòng thi trực tuyến (Giám sát AI):</strong>
+                <ul>
+                    <li>Thời gian làm bài: <strong>40 phút</strong> (24 câu trắc nghiệm + 4 câu Đúng/Sai).</li>
+                    <li>Mỗi học sinh chỉ được phép tham gia làm bài <strong>1 lần duy nhất</strong>.</li>
+                    <li><strong>Chống gian lận:</strong> Không thoát trình duyệt, không chuyển tab hoặc mở ứng dụng khác trên điện thoại. Vi phạm <strong>3 lần</strong> hệ thống sẽ tự động thu bài ngay lập tức!</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="student-name">Họ và tên học sinh <span style="color: var(--danger);">*</span></label>
+                <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="student-class">Lớp <span style="color: var(--danger);">*</span></label>
+                <input type="text" id="student-class" placeholder="Ví dụ: 12A1" autocomplete="off">
+            </div>
+
+            <button class="btn-primary" onclick="startExam()">BẮT ĐẦU LÀM BÀI 🚀</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: BÀI KIỂM TRA -->
+    <div id="exam-screen" class="hidden">
+        <div class="exam-bar">
+            <div class="student-badge">
+                Thí sinh: <strong id="display-name"></strong> (<span id="display-class"></span>)
+            </div>
+            <div class="status-badges">
+                <div class="violation-badge">Vi phạm: <span id="violation-count">0</span>/3</div>
+                <div class="timer-box" id="timer">40:00</div>
+            </div>
+        </div>
+
+        <div class="section-title">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu - 6,0 điểm)</div>
+        <div id="part1-container"></div>
+
+        <div class="section-title">PHẦN II. Trắc nghiệm Đúng / Sai (4 câu - 4,0 điểm)</div>
+        <div id="part2-container"></div>
+
+        <button class="btn-primary" style="margin-top: 20px;" onclick="confirmSubmit()">NỘP BÀI KIỂM TRA ✅</button>
+    </div>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ -->
+    <div id="result-screen" class="glass-card hidden" style="text-align: center;">
+        <h2 style="color: #38bdf8; margin-bottom: 6px;">HOÀN THÀNH BÀI KIỂM TRA</h2>
+        <p id="sync-status" style="font-size: 0.9rem; color: #fde68a;">⏳ Đang đồng bộ điểm và xuất file PDF minh chứng về Google Drive...</p>
+        
+        <div class="score-circle">
+            <div class="score-num" id="final-score">0.0</div>
+            <div class="score-label">THANG ĐIỂM 10</div>
+        </div>
+
+        <div class="result-stats">
+            <p><span>Họ và tên:</span> <strong id="res-name"></strong></p>
+            <p><span>Lớp:</span> <strong id="res-class"></strong></p>
+            <p><span>Phần I (Trắc nghiệm 1 lựa chọn):</span> <strong id="res-p1"></strong></p>
+            <p><span>Phần II (Trắc nghiệm Đúng/Sai):</span> <strong id="res-p2"></strong></p>
+            <p><span>Thời gian thực hiện:</span> <strong id="res-time"></strong></p>
+            <p><span>Số lần rời màn hình:</span> <strong id="res-vio"></strong></p>
+            <p><span>Trạng thái nộp:</span> <strong id="res-reason"></strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CẢNH BÁO VI PHẠM -->
+<div id="warning-modal" class="modal-overlay">
+    <div class="modal-box" style="border-color: var(--danger);">
+        <div style="font-size: 3rem; margin-bottom: 10px;">⚠️</div>
+        <h3 style="color: #fca5a5; margin-bottom: 10px;">CẢNH BÁO RỜI MÀN HÌNH!</h3>
+        <p id="warning-text" style="color: #e2e8f0; font-size: 0.95rem; margin-bottom: 20px;"></p>
+        <button class="btn-primary" style="background: var(--danger);" onclick="closeWarning()">TÔI ĐÃ HIỂU & QUAY LẠI BÀI THI</button>
+    </div>
+</div>
+
+<script>
+// =========================================================================
+// DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO GIỮA HAI DẤU NGOẶC KÉP BÊN DƯỚI
+// =========================================================================
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuYx_0ypLNpvV6kFQGPg-AYNZoXzMy1CGbA3qIP08uCJpm4-0Cxvn_gjVLgil-29vBOQ/exec"; 
+
+// Mã hóa hiển thị thẻ HTML an toàn trên giao diện
+function esc(str) {
+    return str.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// =========================================================================
+// NGÂN HÀNG 40 CÂU TRẮC NGHIỆM 1 LỰA CHỌN
+// =========================================================================
+const bankPart1 = [
+    { q: "Để tạo danh sách có thứ tự, chúng ta sử dụng thẻ nào trong HTML?", opts: ["<ul>", "<ol>", "<dl>", "<li>"], ans: "<ol>" },
+    { q: "Thuộc tính nào được sử dụng để xác định kiểu đánh số trong danh sách có thứ tự?", opts: ["start", "list-style-type", "type", "order"], ans: "type" },
+    { q: "Để tạo danh sách không có thứ tự, chúng ta sử dụng thẻ nào?", opts: ["<ol>", "<dl>", "<ul>", "<li>"], ans: "<ul>" },
+    { q: "Để thay đổi kí tự đầu dòng trong danh sách không có thứ tự, chúng ta sử dụng thuộc tính CSS nào?", opts: ["type", "list-style-type", "start", "bullet-type"], ans: "list-style-type" },
+    { q: "Thẻ nào được sử dụng để tạo danh sách mô tả?", opts: ["<ul>", "<ol>", "<dl>", "<li>"], ans: "<dl>" },
+    { q: "Trong cấu trúc danh sách mô tả, thẻ <dt> có chức năng gì?", opts: ["Định nghĩa từ khóa", "Định nghĩa mô tả", "Tạo mục không có thứ tự", "Tạo mục có thứ tự"], ans: "Định nghĩa từ khóa" },
+    { q: "Thẻ nào được sử dụng để thêm tiêu đề cho bảng trong HTML?", opts: ["<caption>", "<title>", "<header>", "<thead>"], ans: "<caption>" },
+    { q: "Để tạo một hàng trong bảng, chúng ta sử dụng thẻ nào?", opts: ["<tr>", "<td>", "<th>", "<table>"], ans: "<tr>" },
+    { q: "Để gộp ô trong một bảng, chúng ta sử dụng thuộc tính nào?", opts: ["colspan và rowspan", "mergecell", "span", "cellmerge"], ans: "colspan và rowspan" },
+    { q: "Thuộc tính nào trong HTML được sử dụng để điều chỉnh kích thước của bảng?", opts: ["width và height", "size và length", "dimension và length", "width và size"], ans: "width và height" },
+    { q: "Siêu văn bản là gì?", opts: ["Một loại văn bản chỉ chứa văn bản thuần túy", "Văn bản chứa nhiều loại dữ liệu và các liên kết tới siêu văn bản khác", "Văn bản chứa hình ảnh và âm thanh", "Văn bản chỉ chứa liên kết tới các trang web khác"], ans: "Văn bản chứa nhiều loại dữ liệu và các liên kết tới siêu văn bản khác" },
+    { q: "Đường dẫn tương đối là gì?", opts: ["Đường dẫn chứa giao thức và tên miền đầy đủ", "Đường dẫn chỉ cần cung cấp đường dẫn đến tài liệu trong cùng máy chủ", "Đường dẫn chứa thông tin về địa chỉ IP của máy chủ", "Đường dẫn chỉ cần chứa tên tệp tin"], ans: "Đường dẫn chỉ cần cung cấp đường dẫn đến tài liệu trong cùng máy chủ" },
+    { q: "Thẻ HTML nào được sử dụng để tạo liên kết?", opts: ["<link>", "<a>", "<href>", "<anchor>"], ans: "<a>" },
+    { q: "Để tạo liên kết tới một trang web khác trên Internet, ta sử dụng loại đường dẫn nào?", opts: ["Đường dẫn tuyệt đối", "Đường dẫn tương đối", "Đường dẫn ảo", "Đường dẫn tĩnh"], ans: "Đường dẫn tuyệt đối" },
+    { q: "Liên kết nội bộ là gì?", opts: ["Liên kết tới một trang web khác trên Internet", "Liên kết tới một phần khác của cùng trang web", "Liên kết tới một máy chủ khác", "Liên kết tới một tài liệu khác trên cùng máy chủ"], ans: "Liên kết tới một phần khác của cùng trang web" },
+    { q: "Thuộc tính HTML nào được sử dụng để tạo mã định danh cho phần tử, giúp liên kết đến vị trí cụ thể trong trang web?", opts: ["class", "div", "id", "section"], ans: "id" },
+    { q: "Thuộc tính nào của thẻ <a> dùng để xác định đường dẫn liên kết?", opts: ["src", "href", "link", "target"], ans: "href" },
+    { q: "Để mở liên kết trong một cửa sổ hoặc tab mới, ta sử dụng thuộc tính nào của thẻ <a>?", opts: ["target=\"_blank\"", "href=\"_blank\"", "rel=\"_blank\"", "window=\"_blank\""], ans: "target=\"_blank\"" },
+    { q: "Để tạo liên kết đến hình ảnh, ta cần chỉ định URL của hình ảnh vào thuộc tính nào của thẻ <a>?", opts: ["src", "img", "href", "alt"], ans: "href" },
+    { q: "Trong HTML, để tạo liên kết nội bộ đến một phần tử có id là \"footer\", cú pháp đúng là gì?", opts: ["<a href=\"#footer\">Go to Footer</a>", "<a link=\"footer\">Go to Footer</a>", "<a id=\"footer\">Go to Footer</a>", "<a href=\"footer\">Go to Footer</a>"], ans: "<a href=\"#footer\">Go to Footer</a>" },
+    { q: "Thẻ nào được sử dụng để chèn ảnh vào trang web?", opts: ["<img>", "<picture>", "<photo>", "<image>"], ans: "<img>" },
+    { q: "Thuộc tính nào của thẻ <img> là bắt buộc?", opts: ["alt", "src", "width", "height"], ans: "src" },
+    { q: "Để thiết lập kích thước cho ảnh trong HTML, bạn nên sử dụng thuộc tính nào?", opts: ["size", "dimension", "width và height", "scale"], ans: "width và height" },
+    { q: "Thẻ nào được sử dụng để chèn video vào trang web?", opts: ["<audio>", "<media>", "<video>", "<movie>"], ans: "<video>" },
+    { q: "Thuộc tính nào không có trong thẻ <audio>?", opts: ["controls", "autoplay", "poster", "src"], ans: "poster" },
+    { q: "Thẻ nào được sử dụng để chèn âm thanh vào trang web?", opts: ["<music>", "<audio>", "<sound>", "<track>"], ans: "<audio>" },
+    { q: "Khi chèn khung nội tuyến vào trang web, bạn nên sử dụng thẻ nào?", opts: ["<iframe>", "<frame>", "<embed>", "<object>"], ans: "<iframe>" },
+    { q: "Thuộc tính nào của thẻ <iframe> không đúng?", opts: ["src", "width", "height", "alt"], ans: "alt" },
+    { q: "Để video tự động phát khi trang web được mở, bạn cần sử dụng thuộc tính nào trong thẻ <video>?", opts: ["controls", "poster", "autoplay", "loop"], ans: "autoplay" },
+    { q: "Khi chèn liên kết đến trang web khác vào khung nội tuyến bằng thẻ <iframe>, thuộc tính nào được sử dụng để xác định nội dung hiển thị?", opts: ["src", "link", "ref", "url"], ans: "src" },
+    { q: "Thẻ nào được sử dụng để tạo biểu mẫu trên web?", opts: ["<input>", "<label>", "<form>", "<select>"], ans: "<form>" },
+    { q: "Thuộc tính nào của thẻ <input> được sử dụng để xác định loại dữ liệu mà phần tử input chứa?", opts: ["id", "name", "type", "value"], ans: "type" },
+    { q: "Thẻ nào được sử dụng để nhóm các phần tử có liên quan trong biểu mẫu?", opts: ["<fieldset>", "<legend>", "<label>", "<select>"], ans: "<fieldset>" },
+    { q: "Thẻ <label> thường được sử dụng để:", opts: ["Nhập dữ liệu", "Nhóm phần tử", "Định nghĩa nhãn cho phần tử input", "Hiển thị các lựa chọn"], ans: "Định nghĩa nhãn cho phần tử input" },
+    { q: "Để tạo một danh sách thả xuống cho phép người dùng chọn một trong các lựa chọn, thẻ nào được sử dụng?", opts: ["<input>", "<label>", "<select>", "<textarea>"], ans: "<select>" },
+    { q: "Khi sử dụng thẻ <input> với type=\"radio\", mục đích của nó là để:", opts: ["Cho phép chọn nhiều tùy chọn", "Cho phép chọn một tùy chọn duy nhất trong một nhóm", "Nhập dữ liệu dạng chữ", "Nhập dữ liệu dạng số"], ans: "Cho phép chọn một tùy chọn duy nhất trong một nhóm" },
+    { q: "Để tạo một trường nhập dữ liệu cho số, thẻ <input> nên sử dụng thuộc tính nào?", opts: ["type=\"text\"", "type=\"number\"", "type=\"date\"", "type=\"checkbox\""], ans: "type=\"number\"" },
+    { q: "Thẻ nào không hỗ trợ thuộc tính width và height?", opts: ["<video>", "<audio>", "<img>", "<iframe>"], ans: "<audio>" },
+    { q: "Thuộc tính nào của thẻ <input> không phải là thuộc tính chính để xác định dữ liệu nhập vào?", opts: ["id", "name", "type", "value"], ans: "id" },
+    { q: "Để tạo một nút gửi thông tin trong biểu mẫu, thẻ <input> nên sử dụng thuộc tính nào?", opts: ["type=\"text\"", "type=\"submit\"", "type=\"button\"", "type=\"reset\""], ans: "type=\"submit\"" }
+];
+
+// =========================================================================
+// NGÂN HÀNG 8 CÂU TRẮC NGHIỆM ĐÚNG / SAI
+// =========================================================================
+const bankPart2 = [
+    {
+        q: "Đánh dấu Đúng (Đ) hoặc Sai (S) cho các tuyên bố sau về danh sách trong HTML:",
+        items: [
+            { text: "Thẻ <ol> được sử dụng để tạo danh sách có thứ tự.", ans: true },
+            { text: "Thẻ <ul> không hỗ trợ thay đổi kí tự đầu dòng.", ans: false },
+            { text: "Thuộc tính list-style-type được sử dụng để thay đổi kiểu kí tự đầu dòng trong danh sách không có thứ tự.", ans: true },
+            { text: "Thẻ <dl> được sử dụng để tạo danh sách có thứ tự.", ans: false }
+        ]
+    },
+    {
+        q: "Đánh dấu Đúng (Đ) hoặc Sai (S) cho các tuyên bố sau về bảng trong HTML:",
+        items: [
+            { text: "Thẻ <caption> được sử dụng để thêm tiêu đề cho bảng.", ans: true },
+            { text: "Thuộc tính colspan được sử dụng để gộp các hàng trong bảng.", ans: false },
+            { text: "Thuộc tính width và height được sử dụng để điều chỉnh kích thước của bảng.", ans: true },
+            { text: "Thẻ <tr> được sử dụng để tạo ô trong bảng.", ans: false }
+        ]
+    },
+    {
+        q: "Khái niệm về siêu văn bản và đường dẫn tương đối sau đây là đúng hay sai?",
+        items: [
+            { text: "Siêu văn bản là văn bản chỉ chứa văn bản thuần túy và không có liên kết tới các tài liệu khác.", ans: false },
+            { text: "Đường dẫn tương đối trong HTML cần phải chỉ định giao thức (http:// hoặc https://) và tên miền của trang web.", ans: false },
+            { text: "Đường dẫn tương đối được sử dụng khi liên kết đến các tài liệu khác trên cùng trang web hoặc cùng máy chủ.", ans: true },
+            { text: "Thẻ <a> và thuộc tính href được sử dụng để tạo liên kết trong HTML.", ans: true }
+        ]
+    },
+    {
+        q: "Các cách liên kết tới một trang web sau đây đúng hay sai?",
+        items: [
+            { text: "Liên kết từ một trang web tới một trang web khác trên Internet được gọi là liên kết ngoài và sử dụng đường dẫn tương đối.", ans: false },
+            { text: "Liên kết trong web là liên kết trỏ tới các trang trong cùng một trang web và thường sử dụng đường dẫn tương đối.", ans: true },
+            { text: "Để liên kết tới một vị trí khác trong cùng trang web, chúng ta cần sử dụng một đường dẫn tuyệt đối và mã định danh của phần tử mục tiêu.", ans: false },
+            { text: "Thẻ <a href=\"#CLBTT\">Theo dõi lịch hoạt động các CLB Thể thao</a> tạo liên kết đến bảng có mã định danh id=\"CLBTT\".", ans: true }
+        ]
+    },
+    {
+        q: "Phát biểu sau đây đúng hay sai về chèn tệp ảnh vào trang web?",
+        items: [
+            { text: "Thẻ <img> là thẻ đôi và yêu cầu phải có thuộc tính src để chỉ đường dẫn tới tệp ảnh.", ans: false },
+            { text: "Thuộc tính alt trong thẻ <img> là tùy chọn và không cần thiết nếu ảnh không hiển thị.", ans: false },
+            { text: "Kích thước của ảnh trong thẻ <img> có thể được thiết lập bằng thuộc tính width và height, và nếu chỉ sử dụng một thuộc tính, chiều còn lại sẽ được tính toán tự động.", ans: true },
+            { text: "Để tránh lỗi khi ảnh trên mạng bị thay đổi, nên sử dụng đường dẫn tuyệt đối khi chèn ảnh vào trang web.", ans: false }
+        ]
+    },
+    {
+        q: "Đánh dấu đúng hay sai các ý sau đây khi chèn âm thanh và video vào trang web?",
+        items: [
+            { text: "Thẻ <video> và <audio> có các thuộc tính cơ bản như src, width, height, và có thể sử dụng thẻ <source> để chỉ định nhiều định dạng khác nhau.", ans: false },
+            { text: "Thẻ <audio> hỗ trợ thuộc tính width và height để thiết lập kích thước của âm thanh khi hiển thị.", ans: false },
+            { text: "Thuộc tính controls trong thẻ <video> và <audio> cho phép hiển thị các thành phần điều khiển như nút phát/tạm dừng và điều chỉnh âm lượng.", ans: true },
+            { text: "Thẻ <iframe> có thể được sử dụng để nhúng video từ YouTube hoặc Google Maps vào trang web.", ans: true }
+        ]
+    },
+    {
+        q: "Các phát biểu về biểu mẫu web sau đây đúng hay sai?",
+        items: [
+            { text: "<form> là thẻ được sử dụng để nhóm các phần tử liên quan trong biểu mẫu.", ans: false },
+            { text: "Thẻ <input> với type=\"checkbox\" cho phép người dùng chọn một hoặc nhiều tùy chọn từ danh sách.", ans: true },
+            { text: "Thẻ <label> không cần thiết nếu thẻ <input> đã có thuộc tính id.", ans: false },
+            { text: "Thẻ <fieldset> được sử dụng để tạo khung bao quanh các phần tử của biểu mẫu và có thể chứa thẻ <legend> để đặt tên cho nhóm phần tử.", ans: true }
+        ]
+    },
+    {
+        q: "Phát biểu về thẻ <input> và các thuộc tính của nó đúng hay sai?",
+        items: [
+            { text: "Thuộc tính type=\"submit\" của thẻ <input> tạo một nút gửi thông tin của biểu mẫu.", ans: true },
+            { text: "Thẻ <input> với type=\"radio\" cho phép chọn nhiều tùy chọn cùng một lúc.", ans: false },
+            { text: "Thuộc tính name của thẻ <input> xác định tên của phần tử input để gửi dữ liệu đến máy chủ.", ans: true },
+            { text: "Thẻ <input> với type=\"date\" cho phép người dùng nhập dữ liệu dạng văn bản.", ans: false }
+        ]
+    }
+];
+
+// Biến trạng thái bài thi
+let selectedPart1 = [];
+let selectedPart2 = [];
+let totalSeconds = 40 * 60;
+let timerInterval = null;
+let startTime = null;
+let violations = 0;
+let isExamActive = false;
+let isSubmitted = false;
+
+const STORAGE_KEY = "TIN12_EXAM_COMPLETED_V1";
+
+window.onload = function() {
+    if (localStorage.getItem(STORAGE_KEY)) {
+        document.getElementById("login-form-area").classList.add("hidden");
+        document.getElementById("already-taken-msg").classList.remove("hidden");
+    }
+};
+
+function shuffle(array) {
+    let arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function startExam() {
+    const name = document.getElementById("student-name").value.trim();
+    const cls = document.getElementById("student-class").value.trim();
+
+    if (!name || !cls) {
+        alert("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!");
+        return;
+    }
+
+    if (localStorage.getItem(STORAGE_KEY)) {
+        alert("Bạn đã hoàn thành bài kiểm tra này rồi!");
+        return;
+    }
+
+    document.getElementById("display-name").textContent = name;
+    document.getElementById("display-class").textContent = cls;
+
+    selectedPart1 = shuffle(bankPart1).slice(0, 24).map(item => ({
+        q: item.q,
+        opts: shuffle(item.opts),
+        ans: item.ans
+    }));
+
+    selectedPart2 = shuffle(bankPart2).slice(0, 4);
+
+    renderQuestions();
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+
+    isExamActive = true;
+    startTime = Date.now();
+    startTimer();
+    enableAntiCheat();
+}
+
+function renderQuestions() {
+    const p1Container = document.getElementById("part1-container");
+    const labels = ["A", "B", "C", "D"];
+    p1Container.innerHTML = selectedPart1.map((item, idx) => `
+        <div class="glass-card">
+            <div class="q-title"><span class="q-num">Câu ${idx + 1}:</span> ${esc(item.q)}</div>
+            <div class="options-grid">
+                ${item.opts.map((opt, oIdx) => `
+                    <label class="option-label">
+                        <input type="radio" name="p1_q${idx}" value="${esc(opt)}">
+                        <span><strong>${labels[oIdx]}.</strong> ${esc(opt)}</span>
+                    </label>
+                `).join("")}
+            </div>
+        </div>
+    `).join("");
+
+    const p2Container = document.getElementById("part2-container");
+    const subLabels = ["a)", "b)", "c)", "d)"];
+    p2Container.innerHTML = selectedPart2.map((item, idx) => `
+        <div class="glass-card">
+            <div class="q-title"><span class="q-num">Câu ${idx + 1}:</span> ${esc(item.q)}</div>
+            ${item.items.map((sub, sIdx) => `
+                <div class="tf-item">
+                    <div class="tf-text"><strong>${subLabels[sIdx]}</strong> ${esc(sub.text)}</div>
+                    <div class="tf-controls">
+                        <label class="tf-btn">
+                            <input type="radio" name="p2_q${idx}_s${sIdx}" value="true">
+                            <span>Đúng</span>
+                        </label>
+                        <label class="tf-btn">
+                            <input type="radio" name="p2_q${idx}_s${sIdx}" value="false">
+                            <span>Sai</span>
+                        </label>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `).join("");
+}
+
+function startTimer() {
+    const timerEl = document.getElementById("timer");
+    timerInterval = setInterval(() => {
+        totalSeconds--;
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (totalSeconds <= 300) {
+            timerEl.classList.add("danger");
+        }
+
+        if (totalSeconds <= 0) {
+            clearInterval(timerInterval);
+            submitExam("Hết thời gian (40 phút)");
+        }
+    }, 1000);
+}
+
+function enableAntiCheat() {
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("blur", handleWindowBlur);
+}
+
+let lastViolationTime = 0;
+function triggerViolation() {
+    if (!isExamActive || isSubmitted) return;
+    const now = Date.now();
+    if (now - lastViolationTime < 1500) return;
+    lastViolationTime = now;
+
+    violations++;
+    document.getElementById("violation-count").textContent = violations;
+
+    if (violations >= 3) {
+        document.getElementById("warning-modal").style.display = "none";
+        submitExam("Tự động thu bài do vi phạm chuyển màn hình 3 lần");
+    } else {
+        document.getElementById("warning-text").innerHTML = 
+            `Hệ thống phát hiện bạn vừa rời khỏi màn hình làm bài (<strong>Lần ${violations}/3</strong>).<br><br>Nếu vi phạm đủ <strong>3 lần</strong>, bài kiểm tra sẽ tự động nộp ngay lập tức!`;
+        document.getElementById("warning-modal").style.display = "flex";
+    }
+}
+
+function handleVisibilityChange() {
+    if (document.hidden) triggerViolation();
+}
+
+function handleWindowBlur() {
+    triggerViolation();
+}
+
+function closeWarning() {
+    document.getElementById("warning-modal").style.display = "none";
+}
+
+function confirmSubmit() {
+    if (confirm("Bạn có chắc chắn muốn nộp bài kiểm tra ngay bây giờ?")) {
+        submitExam("Học sinh chủ động nộp bài");
+    }
+}
+
+// Chấm điểm, đóng gói chi tiết bài làm để xuất PDF và gửi về Google Sheets
+function submitExam(reason) {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    isExamActive = false;
+    clearInterval(timerInterval);
+
+    localStorage.setItem(STORAGE_KEY, "true");
+
+    // 1. Chấm Phần 1 & lưu chi tiết từng câu
+    let p1Correct = 0;
+    let p1Details = [];
+    selectedPart1.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="p1_q${idx}"]:checked`);
+        let userAnsRaw = "";
+        let isCorrect = false;
+        if (checked) {
+            const chosenIndex = Array.from(document.querySelectorAll(`input[name="p1_q${idx}"]`)).indexOf(checked);
+            userAnsRaw = item.opts[chosenIndex];
+            if (userAnsRaw === item.ans) {
+                p1Correct++;
+                isCorrect = true;
+            }
+        }
+        p1Details.push({
+            q: item.q,
+            opts: item.opts,
+            userAns: userAnsRaw,
+            correctAns: item.ans,
+            isCorrect: isCorrect
+        });
+    });
+    const scoreP1 = p1Correct * 0.25;
+
+    // 2. Chấm Phần 2 & lưu chi tiết từng ý
+    let p2CorrectItems = 0;
+    let p2Details = [];
+    selectedPart2.forEach((item, idx) => {
+        let subDetails = [];
+        item.items.forEach((sub, sIdx) => {
+            const checked = document.querySelector(`input[name="p2_q${idx}_s${sIdx}"]:checked`);
+            let userBool = null;
+            let isCorrect = false;
+            if (checked) {
+                userBool = (checked.value === "true");
+                if (userBool === sub.ans) {
+                    p2CorrectItems++;
+                    isCorrect = true;
+                }
+            }
+            subDetails.push({
+                text: sub.text,
+                userAns: userBool,
+                correctAns: sub.ans,
+                isCorrect: isCorrect
+            });
+        });
+        p2Details.push({
+            q: item.q,
+            items: subDetails
+        });
+    });
+    const scoreP2 = p2CorrectItems * 0.25;
+
+    const totalScore = (scoreP1 + scoreP2).toFixed(2);
+    const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+    const timeSpentStr = `${Math.floor(elapsedSec / 60)} phút ${elapsedSec % 60} giây`;
+
+    const fullName = document.getElementById("student-name").value.trim();
+    const className = document.getElementById("student-class").value.trim();
+
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    document.getElementById("final-score").textContent = totalScore;
+    document.getElementById("res-name").textContent = fullName;
+    document.getElementById("res-class").textContent = className;
+    document.getElementById("res-p1").textContent = `${p1Correct}/24 câu (${scoreP1.toFixed(2)} đ)`;
+    document.getElementById("res-p2").textContent = `${p2CorrectItems}/16 ý (${scoreP2.toFixed(2)} đ)`;
+    document.getElementById("res-time").textContent = timeSpentStr;
+    document.getElementById("res-vio").textContent = `${violations} lần`;
+    document.getElementById("res-reason").textContent = reason;
+
+    const payload = {
+        fullName: fullName,
+        className: className,
+        totalScore: totalScore,
+        p1Correct: p1Correct,
+        p2Correct: p2CorrectItems,
+        timeSpent: timeSpentStr,
+        violations: violations,
+        submitReason: reason,
+        p1Details: p1Details,
+        p2Details: p2Details
+    };
+
+    const syncStatusEl = document.getElementById("sync-status");
+    if (!GOOGLE_SCRIPT_URL) {
+        syncStatusEl.style.color = "#fca5a5";
+        syncStatusEl.textContent = "⚠️ Chưa cấu hình link Google Apps Script (Điểm chỉ hiển thị tại chỗ).";
+        return;
+    }
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+    })
+    .then(() => {
+        syncStatusEl.style.color = "#6ee7b7";
+        syncStatusEl.textContent = "✅ Đã lưu điểm và xuất phiếu bài làm PDF minh chứng thành công!";
+    })
+    .catch(err => {
+        syncStatusEl.style.color = "#fca5a5";
+        syncStatusEl.textContent = "❌ Lỗi kết nối mạng khi gửi điểm. Hãy chụp màn hình kết quả này nộp cho giáo viên!";
+    });
+}
+</script>
+</body>
+</html>
